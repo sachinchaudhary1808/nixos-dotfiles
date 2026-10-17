@@ -28,21 +28,17 @@
       # Nix queries these from top to bottom. It will check Cloudflare first, then fall back.
       substituters = [
         "https://nixos-cache-proxy.cofob.dev"
-        "https://cache.nixos.org"
+        "https://nix-community.cachix.org"
+
       ];
 
       # Ensure the official public key is present so Nix can safely verify packages from both
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       ];
     };
 
-    settings.extra-substituters = [
-      "https://nix-community.cachix.org"
-    ];
-    settings.extra-trusted-public-keys = [
-      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-    ];
   };
 
   fileSystems = {
@@ -371,7 +367,6 @@
     nvd
     jdk8
 
-    pkgs-Unstable.onlyoffice-desktopeditors
     qt6Packages.fcitx5-configtool
     orca
     ollama
@@ -557,12 +552,6 @@
   };
 
   xdg.mime.defaultApplications = {
-    # Microsoft Word documents (.docx)
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document" = "writer.desktop";
-
-    # Other potential LibreOffice Writer formats you might want to set:
-    # "application/vnd.oasis.opendocument.text" = "writer.desktop"; # OpenDocument Text (.odt)
-    # "application/msword" = "writer.desktop"; # Older Microsoft Word formats (.doc)
 
   };
 
@@ -581,7 +570,7 @@
   services.gnome.at-spi2-core.enable = true;
 
   #game mode
-  programs.gamemode.enable = true;
+  # programs.gamemode.enable = true;
   programs.gamescope.enable = true;
 
   # nixos devshell tools
@@ -659,4 +648,13 @@
   # services.displayManager.sddm.wayland.enable = true;
 
   hardware.openrazer.enable = true;
+  services.ananicy = {
+
+    enable = true;
+
+    package = pkgs.ananicy-cpp;
+
+    rulesProvider = pkgs.ananicy-rules-cachyos;
+
+  };
 }
