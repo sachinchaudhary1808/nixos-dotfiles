@@ -42,7 +42,7 @@ in
       gradia
       melonds
       switcheroo
-      kooha
+      gpu-screen-recorder-gtk
       nautilus
       vscode-fhs
       blanket
