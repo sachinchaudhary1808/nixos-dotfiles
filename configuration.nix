@@ -146,6 +146,8 @@
 
   # what to do when lid is closed
   services.logind.settings.Login.HandleLidSwitch = "suspend";
+  services.logind.lidSwitchExternalPower = "ignore";
+
   #kernel settings
   # boot.kernelPackages = pkgs.linuxPackages_latest;
 
