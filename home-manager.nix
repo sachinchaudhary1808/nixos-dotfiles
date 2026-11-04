@@ -34,7 +34,6 @@ in
       krita
       # screen annotation
       winboat
-      loupe
       pinta
       winboat
       brave
@@ -64,7 +63,6 @@ in
         ''
       ))
       pkgs-Unstable.foliate
-      zoom-us
       proton-vpn
       openvpn
       prismlauncher
