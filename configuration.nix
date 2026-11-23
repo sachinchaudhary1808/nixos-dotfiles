@@ -148,7 +148,7 @@
   services.logind.lidSwitchExternalPower = "ignore";
 
   #kernel settings
-  # boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # boot.kernelPackages = pkgs.linuxPackages_zen;
   #zram settings
