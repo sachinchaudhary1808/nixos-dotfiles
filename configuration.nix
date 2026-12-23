@@ -658,4 +658,25 @@
     rulesProvider = pkgs.ananicy-rules-cachyos;
 
   };
+
+  services.pipewire.extraConfig.pipewire."10-audiorelay-sink" = {
+    "context.objects" = [
+      {
+        factory = "adapter";
+        args = {
+          "factory.name" = "support.null-audio-sink";
+          "node.name" = "audiorelay-speakers";
+          "node.description" = "AudioRelay Speakers";
+          "media.class" = "Audio/Sink";
+          "audio.position" = "FL,FR";
+        };
+      }
+    ];
+  };
+  networking.firewall.allowedUDPPorts = [
+    59100
+    59200
+    59716
+  ];
+
 }
