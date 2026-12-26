@@ -120,4 +120,5 @@ in
 
   };
 
+  programs.pay-respects.enable = true;
 }

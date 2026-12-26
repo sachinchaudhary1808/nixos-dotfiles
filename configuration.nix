@@ -333,7 +333,7 @@
     # (brave.override { vulkanSupport = true; })
     fzf
     keepassxc
-    htop
+    htop-vim
     powertop
     git
     gnome-keyring
